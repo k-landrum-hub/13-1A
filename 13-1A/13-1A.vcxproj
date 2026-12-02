@@ -141,6 +141,12 @@
   <ItemGroup>
     <ClCompile Include="reading words and characters.cpp" />
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="..\..\..\..\Downloads\ECCS 1611 Lab 13 ga.txt" />
+    <Text Include="..\..\..\..\Downloads\test1.txt" />
+    <Text Include="..\..\..\..\Downloads\test2.txt" />
+    <Text Include="..\..\..\..\Downloads\test3.txt" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
