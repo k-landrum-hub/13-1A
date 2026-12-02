@@ -10,6 +10,7 @@
 #include<vector>
 using namespace std;
 
+bool isLetter(char ch);
 void pressEnterToContinue();
 
 int main() {
@@ -30,11 +31,24 @@ int main() {
 	int wordCount = 0;
 	int charCount = 0;
 	string word;
+	bool inWord;
 
 	// Using >> automatically splits on whitespace (spaces, tabs, newlines)
-	while (inFile >> word) {
-		wordCount++;
-		charCount += (word.length());
+	std::string token;
+
+	while (inFile >> token) {
+		bool hasLetter = false;
+
+		for (size_t i = 0; i < token.length(); i++) {
+			if (isLetter(token[i])) {
+				charCount++;
+				hasLetter = true;
+			}
+		}
+
+		if (hasLetter) {
+			wordCount++;
+		}
 	}
 
 	inFile.close();
@@ -45,6 +59,9 @@ int main() {
 	pressEnterToContinue();
 }
 
+bool isLetter(char ch) {
+	return (ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z');
+}
 
 void pressEnterToContinue() {
 	cout << "\n Press enter to continue. . . \n";
